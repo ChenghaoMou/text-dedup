@@ -81,6 +81,11 @@ class TestNewsCopyPreprocessing:
         result = news_copy_preprocessing("Test-\nword")
         assert result == "Testword"
 
+    def test_crlf_matches_lf(self) -> None:
+        text = "well-known inter-\r\nnational\r\nnews"
+        assert news_copy_preprocessing(text) == "well-known international news"
+        assert news_copy_preprocessing(text) == news_copy_preprocessing(text.replace("\r\n", "\n"))
+
     def test_newlines_to_spaces(self) -> None:
         result = news_copy_preprocessing("Line1\nLine2\nLine3")
         assert result == "Line1 Line2 Line3"
